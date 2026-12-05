@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { useOwner } from '@/features/inbox/data-access/use-inbox-state'
 import { InboxHome } from '@/features/inbox/inbox-home'
 import { InboxWelcome } from '@/features/inbox/inbox-welcome'
+import { IntroOverlay } from '@/features/look/intro'
 import { ToastHost } from '@/features/look/toast'
 
 export default function Index() {
@@ -18,6 +19,8 @@ export default function Index() {
     <>
       {owner ? <InboxHome /> : <InboxWelcome />}
       <ToastHost />
+      {/* a cold start opened from a buzz goes straight to the letter */}
+      <IntroOverlay skip={!!mint} />
     </>
   )
 }

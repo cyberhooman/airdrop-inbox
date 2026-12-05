@@ -15,6 +15,7 @@ import { CountUp } from '@/features/look/count-up'
 import { Press, buzz } from '@/features/look/press'
 import { Rise } from '@/features/look/rise'
 import { Wordmark } from '@/features/look/wordmark'
+import { onIntroTarget } from '@/features/look/intro'
 import { C, F } from '@/features/look/theme'
 import { useHasSeekerGenesisToken } from '@/features/wallet/data-access/use-has-seeker-genesis-token'
 import { formatError } from '@/features/wallet/util/format-error'
@@ -118,13 +119,17 @@ export function InboxHome() {
 
       {query.isPending ? (
         <View style={{ alignItems: 'center', gap: 14, paddingVertical: 60 }}>
-          <Buddy arms="none" look={{ x: -3, y: 2 }} width={170} />
+          <View collapsable={false} onLayout={onIntroTarget}>
+            <Buddy arms="none" look={{ x: -3, y: 2 }} width={170} />
+          </View>
           <ActivityIndicator color={C.blue} />
           <Text style={{ fontFamily: F.semi, fontSize: 15, color: C.sub, textAlign: 'center' }}>Checking every token in this wallet with CoinGecko</Text>
         </View>
       ) : query.isError ? (
         <View style={{ alignItems: 'center', gap: 14, paddingVertical: 50 }}>
-          <Buddy arms="none" mood="worried" width={170} />
+          <View collapsable={false} onLayout={onIntroTarget}>
+            <Buddy arms="none" mood="worried" width={170} />
+          </View>
           <Text style={{ fontFamily: F.display, fontSize: 26, color: C.ink }}>Could not load your tokens</Text>
           <Text style={{ fontFamily: F.body, fontSize: 14, color: C.sub, textAlign: 'center' }}>{formatError(query.error)}</Text>
           <Press onPress={() => void query.refetch()} style={outline}>
@@ -133,7 +138,9 @@ export function InboxHome() {
         </View>
       ) : cards.length === 0 ? (
         <View style={{ alignItems: 'center', gap: 6, paddingTop: 30, paddingBottom: 20 }}>
-          <Buddy arms="cheer" legs mood="big" width={200} />
+          <View collapsable={false} onLayout={onIntroTarget}>
+            <Buddy arms="cheer" legs mood="big" width={200} />
+          </View>
           <Text style={{ fontFamily: F.display, fontSize: 34, color: C.ink, letterSpacing: -0.6 }}>All clear</Text>
           <Text style={{ fontFamily: F.body, fontSize: 15, color: C.sub, textAlign: 'center' }}>Nothing in this wallet right now. When a token lands, it shows up here.</Text>
         </View>
@@ -208,12 +215,14 @@ export function InboxHome() {
                 </Tile>
               )}
             </View>
-            <Buddy
-              arms="grip"
-              look={{ x: -5, y: 1 }}
+            <View
+              collapsable={false}
+              onLayout={onIntroTarget}
+              pointerEvents="none"
               style={{ position: 'absolute', left: colW + 10 + 20 - BUDDY_HANDS.grip.left * s, top: -4 - BUDDY_HANDS.grip.y * s }}
-              width={BUDDY_VB.w * s}
-            />
+            >
+              <Buddy arms="grip" look={{ x: -5, y: 1 }} width={BUDDY_VB.w * s} />
+            </View>
           </View>
 
           <Press onPress={() => open()} style={{ height: 60, borderRadius: 20, backgroundColor: C.ink, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center' }}>
