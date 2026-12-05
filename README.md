@@ -33,7 +33,7 @@ Warnings are in red, and they say what the risk is. I do not call a token a scam
 
 ### The buzz
 
-This is the part that only makes sense on a phone. Turn on "Buzz me when a token lands". A small Android service checks your wallet every 20 seconds, even with the app closed. When a new token shows up it asks CoinGecko what it is and posts a notification with the verdict. I timed 6 test drops on devnet. The buzz came between 5 and 20 seconds after the token landed, and half came in under 8 seconds. The check runs every 20 seconds, so about 20 seconds is the worst case.
+This is the part that only makes sense on a phone. Turn on "Buzz me when a token lands". A small Android service checks your wallet every 20 seconds, even with the app closed. It turns itself back on after the phone restarts. When a new token shows up it asks CoinGecko what it is and posts a notification with the verdict. I timed 7 test drops on devnet. The buzz came between 5 and 20 seconds after the token landed, and 5 of the 7 came in under 10 seconds. The check runs every 20 seconds, so about 20 seconds is the worst case.
 
 ![The notification with the verdict](docs/shots/buzz.png)
 

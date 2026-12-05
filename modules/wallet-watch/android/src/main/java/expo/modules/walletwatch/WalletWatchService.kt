@@ -43,7 +43,7 @@ class WalletWatchService : Service() {
         .putString("rpc", intent.getStringExtra("rpc")?.takeIf { it.isNotEmpty() } ?: MAINNET)
       // another wallet or cluster: take a new baseline
       if (prefs.getString("owner", null) != owner || prefs.getString("cluster", null) != cluster) e.remove("known")
-      e.putString("owner", owner).putString("cluster", cluster).apply()
+      e.putString("owner", owner).putString("cluster", cluster).putBoolean("on", true).apply()
     }
     val owner = prefs.getString("owner", null)
     if (owner == null) {

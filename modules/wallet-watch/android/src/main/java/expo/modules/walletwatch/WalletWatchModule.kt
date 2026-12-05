@@ -22,6 +22,7 @@ class WalletWatchModule : Module() {
     }
 
     Function("stop") {
+      ctx.getSharedPreferences(WalletWatchService.PREFS, Context.MODE_PRIVATE).edit().putBoolean("on", false).apply()
       ctx.stopService(Intent(ctx, WalletWatchService::class.java))
       WalletWatchService.running = false
       true
