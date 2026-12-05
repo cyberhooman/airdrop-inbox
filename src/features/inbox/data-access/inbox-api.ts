@@ -32,6 +32,11 @@ export interface InboxCard {
   why: string
 }
 
+// Three piles, no overlap: a warning wins, then anything worth selling, the rest is dead.
+export type Pile = 'sell' | 'careful' | 'dead'
+export const pileOf = (c: InboxCard): Pile => (c.flags.length ? 'careful' : c.action === 'sell' ? 'sell' : 'dead')
+export const canClean = (c: InboxCard) => !c.frozen && (c.action === 'burn' || c.action === 'close')
+
 export interface Inbox {
   owner: string
   sol_usd: number

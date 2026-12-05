@@ -8,7 +8,7 @@ import type { PropsWithChildren, ReactNode } from 'react'
 
 import { ClusterProvider, useAppCluster } from '@/features/cluster/data-access/cluster-provider'
 import { createClusterProps } from '@/features/cluster/data-access/create-cluster-props'
-import { ShellUiThemeStatusBar } from '@/features/shell/ui/shell-ui-theme-status-bar'
+import { C } from '@/features/look/theme'
 
 // The wallet checks this domain's /.well-known/assetlinks.json against the APK's signing key
 const identity: AppIdentity = { name: 'Airdrop Inbox', uri: 'https://airdrop-inbox-api.vercel.app', icon: 'icon.png' }
@@ -34,10 +34,7 @@ function AppWalletProviders({ children }: PropsWithChildren) {
 
   return (
     <MobileWalletProvider cluster={cluster} identity={identity}>
-      <View className="flex-1 bg-white dark:bg-black">
-        {children}
-        <ShellUiThemeStatusBar />
-      </View>
+      <View style={{ flex: 1, backgroundColor: C.bg }}>{children}</View>
     </MobileWalletProvider>
   )
 }

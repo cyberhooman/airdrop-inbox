@@ -56,6 +56,7 @@ class WalletWatchService : Service() {
       .setContentTitle("Watching your wallet")
       .setContentText("You get a buzz when a new token lands in ${owner.take(4)}…${owner.takeLast(4)}")
       .setOngoing(true)
+      .setGroup("watching")
       .setContentIntent(openApp(null))
       .build()
     if (Build.VERSION.SDK_INT >= 34) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE) else startForeground(1, n)
@@ -147,6 +148,7 @@ class WalletWatchService : Service() {
       .setStyle(Notification.BigTextStyle().bigText(text))
       .setSubText("Data by CoinGecko")
       .setAutoCancel(true)
+      .setGroup("buzz-$mint") // own group, so Android never bundles it under a summary that only opens the app
       .setContentIntent(openApp(mint))
       .build()
     (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).notify(mint.hashCode(), n)
