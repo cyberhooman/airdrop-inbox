@@ -113,6 +113,8 @@ export function InboxDeck() {
     .filter((c) => !pile || pileOf(c) === pile)
     .sort((a, b) => +(b.mint === landed) - +(a.mint === landed) || ORDER[pileOf(a)] - ORDER[pileOf(b)] || (b.sell_usd ?? 0) - (a.sell_usd ?? 0))
   const top = queue[0]
+  // opened from a buzz: wait for data fetched after that buzz, or old data says All clear for a moment
+  const waiting = query.isPending || (!!landed && !!t && query.dataUpdatedAt < Number(t) && query.errorUpdatedAt < Number(t))
 
   useEffect(() => {
     hands.set(withTiming(fly || !top ? 0 : 1, { duration: fly ? 120 : 260 }))
@@ -194,10 +196,10 @@ export function InboxDeck() {
 
       <View style={{ flex: 1, marginTop: 10 }}>
         <Animated.View style={[buddyPos, hopStyle]}>
-          <Buddy arms={top ? 'peek' : 'cheer'} layer={top ? 'body' : 'all'} legs={!top} look={top ? { x: 2, y: 3 } : undefined} mood={top ? mood : 'big'} width={BUDDY_W} />
+          <Buddy arms={top ? 'peek' : waiting ? 'none' : 'cheer'} layer={top ? 'body' : 'all'} legs={!top && !waiting} look={top ? { x: 2, y: 3 } : undefined} mood={top ? mood : waiting ? 'happy' : 'big'} width={BUDDY_W} />
         </Animated.View>
 
-        {query.isPending ? (
+        {waiting ? (
           <ActivityIndicator color={C.blue} style={{ marginTop: CARD_TOP + 60 }} />
         ) : top ? (
           <Animated.View style={[{ flex: 1, marginTop: CARD_TOP }, shakeStyle]}>

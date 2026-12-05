@@ -122,20 +122,45 @@ class WalletWatchService : Service() {
     return out
   }
 
+  // the server's warnings, cut to what fits under a notification title
+  private fun shortFlag(f: String) = when {
+    f.startsWith("The name is an ad") -> "Its name is an ad."
+    f.startsWith("The creator can freeze") -> "The creator can freeze it."
+    f.startsWith("The creator can still print") -> "The creator can print more."
+    f.startsWith("Marked as a honeypot") -> "Buyers cannot sell it."
+    f.startsWith("10 wallets hold") -> "10 wallets hold most of it."
+    else -> f.substringBefore(".") + "."
+  }
+
+  private fun usd(v: Double) = when {
+    v >= 1000 -> "$" + String.format(java.util.Locale.US, "%.1fK", v / 1000)
+    v >= 10 -> "$" + Math.round(v)
+    else -> "$" + String.format(java.util.Locale.US, "%.2f", v)
+  }
+
   private fun notifyNew(owner: String, api: String, cluster: String, mint: String) {
     val seenAt = System.currentTimeMillis() / 1000
     var title = "A new token landed in your wallet"
     var text = "Tap to see if it is worth anything."
+    var detail = text
     try {
       val card = JSONObject(http("$api/api/inbox?owner=$owner&mint=$mint&cluster=$cluster", null)).getJSONArray("cards").getJSONObject(0)
       val sym = card.optString("symbol").takeIf { it.isNotEmpty() && it != "null" } ?: (mint.take(4) + "…")
-      title = if (card.getString("action") == "sell") {
-        "New: $sym, you can sell it for $" + String.format("%.2f", card.optDouble("sell_usd", 0.0))
-      } else {
-        "New: $sym, it cannot be sold"
-      }
+      // a buzz is read in one glance: a short verdict on top, one short reason under it, the details when expanded
+      val s = if (sym.length > 10) sym.take(9) + "…" else sym
       val flags = card.getJSONArray("flags")
-      text = card.getString("why") + if (flags.length() > 0) "\n⚠ " + flags.getString(0) else ""
+      val sell = card.getString("action") == "sell"
+      title = when {
+        flags.length() > 0 -> "⚠ $s: be careful"
+        sell -> "$s: worth about " + usd(card.optDouble("sell_usd", 0.0))
+        else -> "$s: worthless"
+      }
+      text = when {
+        flags.length() > 0 -> shortFlag(flags.getString(0)) + if (sell) " Read before you sell." else " Burn it."
+        sell -> "Tap to sell it for USDC."
+        else -> "Burn it, get 0.002 SOL back."
+      }
+      detail = text + "\n" + card.getString("why") + (0 until flags.length()).joinToString("") { "\n⚠ " + flags.getString(it) }
       val landed = card.optLong("landed_at", 0)
       if (landed > 0) getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putLong("lag_$mint", seenAt - landed).apply()
     } catch (_: Exception) {
@@ -145,7 +170,7 @@ class WalletWatchService : Service() {
       .setSmallIcon(R.drawable.wallet_watch_icon)
       .setContentTitle(title)
       .setContentText(text)
-      .setStyle(Notification.BigTextStyle().bigText(text))
+      .setStyle(Notification.BigTextStyle().bigText(detail))
       .setSubText("Data by CoinGecko")
       .setAutoCancel(true)
       .setGroup("buzz-$mint") // own group, so Android never bundles it under a summary that only opens the app
