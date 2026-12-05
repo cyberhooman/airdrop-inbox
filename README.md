@@ -55,8 +55,6 @@ Tap the notification and that letter opens on top, marked "Landed just now", wit
 - Burn. For dead tokens the app burns the balance and closes the account. You get the account fee back, about 0.002 SOL each. All dead tokens go in one approval, 6 per transaction.
 - Keep. Hides the letter for now.
 
-![Mobile Wallet Adapter asking to sign the burn](docs/shots/sign.png)
-
 Every action answers back. The button sinks under your finger and the phone gives a short buzz. When the wallet is done, a note drops in from the top with what happened, the letter flies off the pile, and the little envelope on top cheers. If the wallet says no, the note says nothing was sent.
 
 ![The note after one tap: Burned. 0.0020 SOL is back.](docs/shots/done.png)
@@ -65,7 +63,7 @@ NFTs are never touched. Anything with 0 decimals is skipped, and that also keeps
 
 ## Try it in one minute
 
-1. Install the APK from the [release page](https://github.com/cyberhooman/airdrop-inbox/releases/tag/v1.1.0).
+1. Install the APK from the [release page](https://github.com/cyberhooman/airdrop-inbox/releases/latest).
 2. Tap "Try a sample wallet". No wallet needed. It opens at once from a saved check of a real public wallet, then live CoinGecko data replaces it.
 3. To test the full flow with no money, connect with the Fake Wallet and tap the Mainnet chip at the top to switch to Devnet.
 4. Turn on the buzz, then tap "Devnet: send me a test airdrop". My backend sends your test wallet a token named like a real phishing airdrop, plus a little devnet SOL for fees.
@@ -135,5 +133,5 @@ The study scripts are in `server/study/`. The raw per-wallet results are not in 
 
 ## Links
 
-- APK: https://github.com/cyberhooman/airdrop-inbox/releases/download/v1.1.0/airdrop-inbox-v1.1.0.apk
+- APK: https://github.com/cyberhooman/airdrop-inbox/releases/latest/download/airdrop-inbox.apk
 - Demo video: TODO

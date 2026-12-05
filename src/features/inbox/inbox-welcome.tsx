@@ -61,8 +61,8 @@ export function InboxWelcome() {
           <Text style={{ flex: 1, fontFamily: F.body, fontSize: 12, color: C.faint }}>Airdrop Inbox</Text>
           <Text style={{ fontFamily: F.body, fontSize: 12, color: C.faint }}>now</Text>
         </View>
-        <Text style={{ fontFamily: F.bold, fontSize: 15, color: C.ink, marginTop: 6 }}>New: GIFT, it cannot be sold</Text>
-        <Text style={{ fontFamily: F.body, fontSize: 13, color: C.sub, marginTop: 2 }}>The name is an ad. Do not open any link in it.</Text>
+        <Text style={{ fontFamily: F.bold, fontSize: 15, color: C.ink, marginTop: 6 }}>⚠ GIFT: be careful</Text>
+        <Text style={{ fontFamily: F.body, fontSize: 13, color: C.sub, marginTop: 2 }}>Its name is an ad. Burn it.</Text>
       </Rise>
 
       <Animated.View style={[{ alignItems: 'center', marginTop: 8 }, bobStyle]}>
