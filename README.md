@@ -92,7 +92,7 @@ Every screen with data says "Prices, liquidity and token safety data by CoinGeck
 
 - My first summary said "6 look like scams". When I ran the study I saw most warnings were "the creator can still print more". That is a risk, not a scam. I changed the wording everywhere.
 - My first study sample was all brand new phones, so the numbers looked tiny. I moved the sample to owners with 9 months of use.
-- Without an API key the free endpoint blocked my server after a few calls. Read-only lookups are now cached for 5 minutes. TODO: confirm with the Analyst key.
+- Without an API key the free endpoint blocked my server after a few calls. Read-only lookups are now cached for 5 minutes, and with the free Analyst key for builders the server moves to the paid endpoint.
 - In my first full test the buzz came, but tapping it opened the app without the new token on top. The notification opened the app like the home screen icon does, and React Native ignores the link in that case. It now opens it as a link.
 - A token I burned and then got again did not buzz the second time, because the watcher remembered every token it had ever seen. Spam senders repeat, so now it only remembers what is in the wallet right now.
 - My first design was a dark list of cards. It worked, but it read like a spreadsheet. I rebuilt it as letters, with three piles on the home screen and a stamp for each verdict.
@@ -134,4 +134,5 @@ The study scripts are in `server/study/`. The raw per-wallet results are not in 
 ## Links
 
 - APK: https://github.com/cyberhooman/airdrop-inbox/releases/latest/download/airdrop-inbox.apk
-- Demo video: TODO
+- Page: https://airdrop-inbox-api.vercel.app
+- Demo video (2:48): https://airdrop-inbox-api.vercel.app/demo.mp4

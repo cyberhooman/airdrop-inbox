@@ -59,3 +59,6 @@ modules/*/android/.cxx/
 .agents/
 .claude/
 skills-lock.json
+
+# demo video: served by Vercel, too big for git
+server/public/demo.mp4
