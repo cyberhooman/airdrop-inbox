@@ -22,6 +22,10 @@ export function InboxUiWatch({ owner, cluster, rpcUrl }: { owner: string; cluste
   }, [on, knob])
   const track = useAnimatedStyle(() => ({ backgroundColor: knob.value > 0.5 ? C.blue : '#C9CEDA' }))
   const dot = useAnimatedStyle(() => ({ transform: [{ translateX: 18 * knob.value }] }))
+  // switch on, but another wallet or network is on screen now: point the watcher at this one
+  useEffect(() => {
+    if (on) WalletWatch?.start(owner, API_URL, rpcUrl, cluster)
+  }, [on, owner, cluster, rpcUrl])
   if (!WalletWatch) return null
 
   async function toggle() {

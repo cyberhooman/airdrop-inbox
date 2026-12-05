@@ -23,7 +23,7 @@ export function Wordmark({ size = 24, style }: { size?: number; style?: StylePro
   return (
     <View accessibilityLabel="Airdrop Inbox" accessible style={[{ flexDirection: 'row', alignItems: 'center', gap: size * 0.3 }, style]}>
       <Mark size={size * 1.25} />
-      <Text numberOfLines={1} style={{ fontFamily: F.brand, fontSize: size, lineHeight: size * 1.25, color: C.ink, flexShrink: 1 }}>
+      <Text adjustsFontSizeToFit minimumFontScale={0.75} numberOfLines={1} style={{ fontFamily: F.brand, fontSize: size, lineHeight: size * 1.25, color: C.ink, flexShrink: 1 }}>
         airdrop <Text style={{ color: C.blue }}>inbox</Text>
       </Text>
     </View>

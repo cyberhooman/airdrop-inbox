@@ -39,7 +39,7 @@ export function HomeHeader() {
   }
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, height: 44 }}>
-      <Wordmark size={22} style={{ flex: 1 }} />
+      <Wordmark size={21} style={{ flex: 1 }} />
       <Press
         accessibilityLabel={readOnly ? 'Read-only wallet. Tap to stop looking' : 'Connected wallet. Tap to disconnect'}
         onPress={chipPress}
@@ -62,7 +62,7 @@ export function HomeHeader() {
   )
 }
 
-const chip = { height: 36, paddingHorizontal: 12, borderRadius: 18, borderWidth: 1.5, borderColor: C.line, backgroundColor: '#fff', flexDirection: 'row' as const, alignItems: 'center' as const, gap: 6 }
+const chip = { height: 36, paddingHorizontal: 10, borderRadius: 18, borderWidth: 1.5, borderColor: C.line, backgroundColor: '#fff', flexDirection: 'row' as const, alignItems: 'center' as const, gap: 6 }
 const chipText = { fontFamily: F.semi, fontSize: 13, color: C.ink }
 
 function Tile({ bg, children, onPress, i, label, haptic }: { bg: string; children: ReactNode; onPress?: () => void; i: number; label: string; haptic?: boolean }) {

@@ -2,7 +2,7 @@
 
 Dimas is on the train home when his Seeker buzzes about a token he never asked for, and the alert already says it cannot be sold and its name is an ad. Before Airdrop Inbox that token would have sat in his wallet with dozens of others, waiting for the day he tapped the link in its name.
 
-![Before and after: a wallet full of unknown tokens, then one buzz with a verdict](docs/shots/cover.png)
+![Before: 60 tokens and no clue which ones matter. After: one buzz, a letter with a verdict, one tap](docs/shots/cover.png)
 
 Airdrop Inbox is an Android app for Seeker owners. It does one job. Every token that lands in your wallet gets a verdict from CoinGecko data: sell it, burn it, or leave it. Then one tap does it, signed with your own wallet.
 
@@ -19,17 +19,25 @@ I also tried 60 of the newest Seeker owners. Only 5 of them held any token at al
 
 ## What it does
 
-![The summary at the top of the inbox](docs/shots/summary.png)
+Every token is a letter. Connect your wallet, or try the sample wallet, and the home screen sorts your tokens into three piles.
 
-Open the app and connect your wallet. The top card shows how much you could sell, how many tokens are dead, and how many carry a warning. Below it, one card per token, best first.
+- To sell. Tokens you can sell right now, with the total in dollars.
+- Careful. Tokens with a warning. Read these before you tap anything.
+- Dead. Tokens nobody will buy. Burning them gives back the account fee, about 0.002 SOL each.
 
-Each card says in plain words what you can do. "You can sell it for about $10.58 right now." "Jupiter will not trade it. You cannot sell it anywhere." "CoinGecko has no market for it. Nobody can buy it from you." Under that you see liquidity, 24 hour volume and price impact, so you can check the verdict yourself.
+One blue tile burns every token nobody can buy, in a single wallet approval.
 
-![Cards with a sell price and cards that are dead](docs/shots/cards.png)
+![The home screen: To sell, Careful and Dead, sorted with CoinGecko data](docs/shots/summary.png)
+
+Then open your letters. They come one at a time. A token that just landed comes first, then the careful ones, then the rest. Each letter says in plain words what you can do. "You can sell it for about $654.19 right now." "Jupiter will not trade it. You cannot sell it anywhere." "CoinGecko has no market for it. Nobody can buy it from you."
+
+A stamp on each letter gives the verdict at a glance: SELL with the price, CAREFUL, or DEAD. At the bottom, "What CoinGecko says" lists the numbers behind it. Liquidity, 24 hour volume, how much the price drops if you sell, the GeckoTerminal score and how much the top 10 wallets hold. So you can check the verdict yourself.
+
+![A letter you can sell, with the numbers from CoinGecko](docs/shots/cards.png)
+
+Swipe left to burn or sell, right to keep. The buttons do the same.
 
 Warnings are in red, and they say what the risk is. I do not call a token a scam. A creator who can still print more is a risk, not proof of fraud, so the app says exactly that.
-
-![A token whose name is an ad, with the warning](docs/shots/warning.png)
 
 ### The buzz
 
@@ -37,25 +45,31 @@ This is the part that only makes sense on a phone. Turn on "Buzz me when a token
 
 ![The notification with the verdict](docs/shots/buzz.png)
 
-Tap the notification and the app opens with that token on top, marked as just landed.
+Tap the notification and that letter opens on top, marked "Landed just now", with the warning and the stamp.
+
+![The letter a buzz opens: its name is an ad, stamped CAREFUL](docs/shots/warning.png)
 
 ### One tap to act
 
 - Sell. The app gets a swap from Jupiter and your wallet signs it.
 - Burn. For dead tokens the app burns the balance and closes the account. You get the account fee back, about 0.002 SOL each. All dead tokens go in one approval, 6 per transaction.
-- Keep. Hides the card for now.
+- Keep. Hides the letter for now.
 
-![Mobile Wallet Adapter asking to sign the clean-up](docs/shots/sign.png)
+![Mobile Wallet Adapter asking to sign the burn](docs/shots/sign.png)
+
+Every action answers back. The button sinks under your finger and the phone gives a short buzz. When the wallet is done, a note drops in from the top with what happened, the letter flies off the pile, and the little envelope on top cheers. If the wallet says no, the note says nothing was sent.
+
+![The note after one tap: Burned. 0.0020 SOL is back.](docs/shots/done.png)
 
 NFTs are never touched. Anything with 0 decimals is skipped, and that also keeps your Seeker Genesis Token out of reach.
 
 ## Try it in one minute
 
-1. Install the APK from the [release page](https://github.com/cyberhooman/airdrop-inbox/releases/tag/v1.0.0).
-2. Tap "Try a sample wallet". No wallet needed. You see a real public wallet judged live.
-3. To test the full flow with no money, switch the cluster to Devnet and connect with the Fake Wallet.
+1. Install the APK from the [release page](https://github.com/cyberhooman/airdrop-inbox/releases/tag/v1.1.0).
+2. Tap "Try a sample wallet". No wallet needed. It opens at once from a saved check of a real public wallet, then live CoinGecko data replaces it.
+3. To test the full flow with no money, connect with the Fake Wallet and tap the Mainnet chip at the top to switch to Devnet.
 4. Turn on the buzz, then tap "Devnet: send me a test airdrop". My backend sends your test wallet a token named like a real phishing airdrop, plus a little devnet SOL for fees.
-5. Wait for the buzz. Tap it. Burn the token, tap Authorize in the Fake Wallet, then "Send transaction to cluster". Do it within a minute, or the transaction expires.
+5. Wait for the buzz. Tap it. Tap "Burn it", then Authorize in the Fake Wallet, then "Send transaction to cluster". Do it within a minute, or the transaction expires.
 
 ## How CoinGecko API is used
 
@@ -83,6 +97,12 @@ Every screen with data says "Prices, liquidity and token safety data by CoinGeck
 - Without an API key the free endpoint blocked my server after a few calls. Read-only lookups are now cached for 5 minutes. TODO: confirm with the Analyst key.
 - In my first full test the buzz came, but tapping it opened the app without the new token on top. The notification opened the app like the home screen icon does, and React Native ignores the link in that case. It now opens it as a link.
 - A token I burned and then got again did not buzz the second time, because the watcher remembered every token it had ever seen. Spam senders repeat, so now it only remembers what is in the wallet right now.
+- My first design was a dark list of cards. It worked, but it read like a spreadsheet. I rebuilt it as letters, with three piles on the home screen and a stamp for each verdict.
+- After the rebuild, the note after an action never showed up. On Android, a view that appears at the same moment its animation starts never slid in. The note now waits above the screen the whole time and slides down when it has something to say.
+- Tapping a buzz opened the home screen again, not the letter. Android had bundled the buzzes under one summary, and a summary only opens the app. Each buzz now sits in its own group, so a tap always opens its own letter.
+- A token I burned and then got again stayed hidden. The app hid burned letters by account address, and the new drop reused the same address. Now it forgets a burned letter once a refresh shows the account is gone.
+- The sample wallet took 24 to 63 seconds on a cold check of 60 tokens. A judge would stare at a spinner. It now opens from a saved check and refreshes live in the background.
+- After I switched wallets, the buzz kept watching the old one. It now follows the wallet and the network on screen.
 - The Android build failed on Windows with path errors. Long paths were already on. The real fix was a newer CMake, whose build tool handles long paths.
 
 ## What I cut on day one
@@ -109,11 +129,11 @@ node dev.mjs            # local, port 8787
 node lib/verdict.test.mjs
 ```
 
-Environment: `COINGECKO_API_KEY` (Pro or Analyst key; without it the keyless onchain API is used, with tight limits), `RPC_URL` (optional mainnet RPC), `DEVNET_FAUCET_KEY` and `DEVNET_DROP_MINT` for the devnet test airdrop. `server/study/make-test-token.mjs` creates that mint once.
+Environment: `COINGECKO_API_KEY` (Pro or Analyst key. Without it the app uses the keyless onchain API, which has tight limits), `RPC_URL` (optional mainnet RPC), `DEVNET_FAUCET_KEY` and `DEVNET_DROP_MINT` for the devnet test airdrop. `server/study/make-test-token.mjs` creates that mint once.
 
 The study scripts are in `server/study/`. The raw per-wallet results are not in this repo, only the totals in `scan-old-summary.json`.
 
 ## Links
 
-- APK: https://github.com/cyberhooman/airdrop-inbox/releases/download/v1.0.0/airdrop-inbox-v1.0.0.apk
+- APK: https://github.com/cyberhooman/airdrop-inbox/releases/download/v1.1.0/airdrop-inbox-v1.1.0.apk
 - Demo video: TODO
