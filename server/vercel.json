@@ -1,1 +1,1 @@
-{ "regions": ["sin1"] }
+{ "regions": ["sin1"], "headers": [{ "source": "/demo.mp4", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }] }

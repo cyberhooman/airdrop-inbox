@@ -135,4 +135,4 @@ The study scripts are in `server/study/`. The raw per-wallet results are not in 
 
 - APK: https://github.com/cyberhooman/airdrop-inbox/releases/latest/download/airdrop-inbox.apk
 - Page: https://airdrop-inbox-api.vercel.app
-- Demo video (2:48): https://airdrop-inbox-api.vercel.app/demo.mp4
+- Demo video (2:48): https://youtu.be/EKg-x07R9h4
