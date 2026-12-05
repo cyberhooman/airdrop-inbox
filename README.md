@@ -79,7 +79,7 @@ Every verdict starts with CoinGecko onchain data. The app never calls CoinGecko 
 
 Every screen with data says "Prices, liquidity and token safety data by CoinGecko API", and every buzz says "Data by CoinGecko".
 
-## How Solana is used
+## How Solana Mobile is used
 
 - Built from the official Solana Mobile template, Expo and React Native, `@solana/kit`.
 - Mobile Wallet Adapter for connect and for every signature. The clean-up sends all burn and close transactions in one wallet request.
@@ -117,7 +117,7 @@ npx expo prebuild --platform android
 cd android && ./gradlew assembleRelease
 ```
 
-The app talks to the backend at `EXPO_PUBLIC_API_URL` (default: the hosted one).
+The app talks to the backend at `EXPO_PUBLIC_API_URL` (default: the hosted one). See `.env.example`.
 
 Backend (`server/`, Vercel functions):
 
@@ -127,7 +127,7 @@ node dev.mjs            # local, port 8787
 node lib/verdict.test.mjs
 ```
 
-Environment: `COINGECKO_API_KEY` (Pro or Analyst key. Without it the app uses the keyless onchain API, which has tight limits), `RPC_URL` (optional mainnet RPC), `DEVNET_FAUCET_KEY` and `DEVNET_DROP_MINT` for the devnet test airdrop. `server/study/make-test-token.mjs` creates that mint once.
+Environment (copy `server/.env.example`, no real keys in the repo): `COINGECKO_API_KEY` (Pro or Analyst key. Without it the app uses the keyless onchain API, which has tight limits), `RPC_URL` (optional mainnet RPC), `DEVNET_FAUCET_KEY` and `DEVNET_DROP_MINT` for the devnet test airdrop. `server/study/make-test-token.mjs` creates that mint once.
 
 The study scripts are in `server/study/`. The raw per-wallet results are not in this repo, only the totals in `scan-old-summary.json`.
 
