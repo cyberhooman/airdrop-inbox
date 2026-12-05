@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.airdropinbox",
+      "sha256_cert_fingerprints": ["B8:D1:15:C2:78:F1:85:DD:D7:5F:3F:C9:87:DE:25:77:5C:02:75:24:32:AD:56:35:E5:E4:30:22:DA:E8:C2:DF"]
+    }
+  }
+]

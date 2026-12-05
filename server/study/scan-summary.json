@@ -1,0 +1,14 @@
+{
+ "wallets": 60,
+ "wallets_with_tokens": 5,
+ "tokens": 101,
+ "sell": 20,
+ "burn": 36,
+ "close": 45,
+ "flagged": 9,
+ "wallets_with_a_flag": 4,
+ "reclaim_sol_total": 0.1611,
+ "reclaim_sol_median": 0.0245,
+ "sell_usd_median": 15.58,
+ "nfts_skipped": 75
+}
