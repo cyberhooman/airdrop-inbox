@@ -33,7 +33,7 @@ Warnings are in red, and they say what the risk is. I do not call a token a scam
 
 ### The buzz
 
-This is the part that only makes sense on a phone. Turn on "Buzz me when a token lands". A small Android service checks your wallet every 20 seconds, even with the app closed. When a new token shows up it asks CoinGecko what it is and posts a notification with the verdict. In my tests the buzz came TODO_LAG seconds after the token landed.
+This is the part that only makes sense on a phone. Turn on "Buzz me when a token lands". A small Android service checks your wallet every 20 seconds, even with the app closed. When a new token shows up it asks CoinGecko what it is and posts a notification with the verdict. I timed 6 test drops on devnet. The buzz came between 5 and 20 seconds after the token landed, and half came in under 8 seconds. The check runs every 20 seconds, so about 20 seconds is the worst case.
 
 ![The notification with the verdict](docs/shots/buzz.png)
 
@@ -54,8 +54,8 @@ NFTs are never touched. Anything with 0 decimals is skipped, and that also keeps
 1. Install the APK from the release page.
 2. Tap "Try a sample wallet". No wallet needed. You see a real public wallet judged live.
 3. To test the full flow with no money, switch the cluster to Devnet and connect with the Fake Wallet.
-4. Turn on the buzz, then tap "Devnet: send me a test airdrop". My backend sends your test wallet a token named like a real phishing airdrop, plus 0.01 devnet SOL for fees.
-5. Wait for the buzz. Tap it. Burn the token and approve in the Fake Wallet.
+4. Turn on the buzz, then tap "Devnet: send me a test airdrop". My backend sends your test wallet a token named like a real phishing airdrop, plus a little devnet SOL for fees.
+5. Wait for the buzz. Tap it. Burn the token, tap Authorize in the Fake Wallet, then "Send transaction to cluster". Do it within a minute, or the transaction expires.
 
 ## How CoinGecko API is used
 
@@ -80,7 +80,9 @@ Every screen with data says "Prices, liquidity and token safety data by CoinGeck
 
 - My first summary said "6 look like scams". When I ran the study I saw most warnings were "the creator can still print more". That is a risk, not a scam. I changed the wording everywhere.
 - My first study sample was all brand new phones, so the numbers looked tiny. I moved the sample to owners with 9 months of use.
-- Without an API key the free endpoint blocked my server after a few calls. Read-only lookups are now cached for 2 minutes. TODO: confirm with the Analyst key.
+- Without an API key the free endpoint blocked my server after a few calls. Read-only lookups are now cached for 5 minutes. TODO: confirm with the Analyst key.
+- In my first full test the buzz came, but tapping it opened the app without the new token on top. The notification opened the app like the home screen icon does, and React Native ignores the link in that case. It now opens it as a link.
+- A token I burned and then got again did not buzz the second time, because the watcher remembered every token it had ever seen. Spam senders repeat, so now it only remembers what is in the wallet right now.
 - The Android build failed on Windows with path errors. Long paths were already on. The real fix was a newer CMake, whose build tool handles long paths.
 
 ## What I cut on day one

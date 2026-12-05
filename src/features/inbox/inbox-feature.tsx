@@ -33,10 +33,10 @@ export function InboxFeature({ owner, getSigner }: { owner: string; getSigner?: 
   const qc = useQueryClient()
   const inbox = useInbox(owner, cluster, !getSigner)
   // opened from a buzz: airdrop-inbox://?mint=<mint> puts that token on top
-  const { mint: landed } = useGlobalSearchParams<{ mint?: string }>()
+  const { mint: landed, t } = useGlobalSearchParams<{ mint?: string; t?: string }>() // t changes on every buzz tap, even for the same token
   useEffect(() => {
     if (landed) void inbox.refetch()
-  }, [landed]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [landed, t]) // eslint-disable-line react-hooks/exhaustive-deps
   const [kept, setKept] = useState<Set<string>>(new Set())
   const [busy, setBusy] = useState<string | null>(null)
 
@@ -99,10 +99,10 @@ export function InboxFeature({ owner, getSigner }: { owner: string; getSigner?: 
       {!readOnly && dead.length > 0 ? (
         <Button
           isDisabled={busy !== null}
-          onPress={() => run('all', `Cleaned ${dead.length} dead tokens`, () => cleanUp({ ...ctx, cards: dead }))}
+          onPress={() => run('all', `Cleaned ${tokens(dead.length)}`, () => cleanUp({ ...ctx, cards: dead }))}
           size="lg"
         >
-          <Button.Label>{busy === 'all' ? 'Waiting for your wallet…' : `Clean up ${dead.length} dead tokens, get ${sol(dead.length * dead[0].rent_sol)} back`}</Button.Label>
+          <Button.Label>{busy === 'all' ? 'Waiting for your wallet…' : `Clean up ${tokens(dead.length)}, get ${sol(dead.length * dead[0].rent_sol)} back`}</Button.Label>
         </Button>
       ) : null}
       {cards.map((c) => (
@@ -206,3 +206,5 @@ function InboxUiCard({ card: c, isNew, busy, readOnly, onSell, onBurn, onKeep }:
     </Card>
   )
 }
+
+const tokens = (n: number) => `${n} dead token${n === 1 ? '' : 's'}`

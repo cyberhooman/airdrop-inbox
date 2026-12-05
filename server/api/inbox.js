@@ -1,5 +1,5 @@
 // GET /api/inbox?owner=<wallet>[&mint=<mint>][&limit=60]  ->  one card per token account, with a verdict.
-import { tokenAccounts, markets, tokenInfo, sellQuote, landedAt, SOL, RPCS } from '../lib/sources.js'
+import { tokenAccounts, markets, tokenInfo, sellQuote, landedAt, solPrice, SOL, RPCS } from '../lib/sources.js'
 import { onchainNames } from '../lib/meta.js'
 import { verdict } from '../lib/verdict.js'
 import { send, isAddress } from '../lib/http.js'
@@ -25,8 +25,9 @@ export default async function handler(req, res) {
       .slice(0, Number(q.get('limit')) || 60)
 
     const mints = [...new Set(accts.map((a) => a.mint))]
-    const m = await markets(cluster === 'devnet' ? [SOL] : [...mints, SOL])
-    const solUsd = Number(m[SOL]?.price_usd) || 0
+    // devnet mints are never on CoinGecko, so devnet only needs the SOL price
+    const m = cluster === 'devnet' ? {} : await markets([...mints, SOL])
+    const solUsd = Number(m[SOL]?.price_usd) || (await solPrice())
     const names = await onchainNames(accts.filter((a) => !m[a.mint]).map((a) => ({ mint: a.mint, program: a.program })), url)
 
     const card = async (a) => {

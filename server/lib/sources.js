@@ -66,6 +66,17 @@ export async function markets(mints) {
   return out
 }
 
+// SOL price only turns the closing fee into dollars, so a failed lookup must never break a wallet.
+let solLast = { at: 0, usd: 0 }
+export async function solPrice() {
+  if (Date.now() - solLast.at < 10 * 60e3) return solLast.usd
+  try {
+    const m = await markets([SOL])
+    solLast = { at: Date.now(), usd: Number(m[SOL]?.price_usd) || solLast.usd }
+  } catch {} // rate limited: keep the last known price
+  return solLast.usd
+}
+
 const infoCache = new Map() // ponytail: per-instance cache, fine for a hackathon's traffic
 export async function tokenInfo(mint) {
   const hit = infoCache.get(mint)

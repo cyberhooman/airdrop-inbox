@@ -99,10 +99,9 @@ class WalletWatchService : Service() {
       prefs.edit().putStringSet("known", now).apply()
       return
     }
-    val fresh = now - known
-    if (fresh.isEmpty()) return
-    prefs.edit().putStringSet("known", HashSet(known + fresh)).apply()
-    fresh.forEach { notifyNew(owner, api, cluster, it) }
+    // Remember only what is there now, so a token that was burned and lands again buzzes again.
+    if (now != known) prefs.edit().putStringSet("known", HashSet(now)).apply()
+    (now - known).forEach { notifyNew(owner, api, cluster, it) }
   }
 
   // Mints with a balance, both token programs. Decimals 0 (NFTs, the Genesis Token) are skipped.
@@ -156,7 +155,10 @@ class WalletWatchService : Service() {
   private fun openApp(mint: String?): PendingIntent {
     val i = packageManager.getLaunchIntentForPackage(packageName) ?: Intent()
     i.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
-    if (mint != null) i.data = Uri.parse("airdrop-inbox://?mint=$mint")
+    if (mint != null) { // React Native only reads the link of a VIEW intent
+      i.action = Intent.ACTION_VIEW
+      i.data = Uri.parse("airdrop-inbox://?mint=$mint&t=${System.currentTimeMillis()}")
+    }
     return PendingIntent.getActivity(this, mint?.hashCode() ?: 0, i, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
   }
 

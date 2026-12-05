@@ -1,5 +1,5 @@
 // GET /api/drop?owner=<wallet>  (devnet only)
-// Sends a judge's test wallet one scam-named test token and 0.01 devnet SOL for fees,
+// Sends a judge's test wallet one scam-named test token and 0.005 devnet SOL for fees,
 // so the whole flow (buzz, verdict, burn, sign) can be tried with an empty Fake Wallet.
 import {
   address, appendTransactionMessageInstructions, createKeyPairSignerFromBytes, createSolanaRpc, createTransactionMessage,
@@ -26,7 +26,7 @@ export default async function handler(req, res) {
     const to = address(owner)
     const [ata] = await findAssociatedTokenPda({ owner: to, mint, tokenProgram: T22 })
     const ixs = [
-      getTransferSolInstruction({ source: faucet, destination: to, amount: 10_000_000n }),
+      getTransferSolInstruction({ source: faucet, destination: to, amount: 5_000_000n }), // 0.005 SOL: enough for the burn fees
       getCreateAssociatedTokenIdempotentInstruction({ payer: faucet, ata, owner: to, mint, tokenProgram: T22 }),
       getMintToInstruction({ mint, token: ata, mintAuthority: faucet, amount: 500_000_000n }, { programAddress: T22 }),
     ]

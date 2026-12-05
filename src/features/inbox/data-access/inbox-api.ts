@@ -53,7 +53,7 @@ export type InboxCluster = 'mainnet' | 'devnet'
 export const fetchInbox = (owner: string, cluster: InboxCluster, readOnly: boolean) =>
   get<Inbox>(`/api/inbox?owner=${owner}&cluster=${cluster}${readOnly ? '&ro=1' : ''}`)
 
-// Devnet only: a scam-named test token plus 0.01 SOL, so an empty test wallet can try the whole flow.
+// Devnet only: a scam-named test token plus 0.005 SOL, so an empty test wallet can try the whole flow.
 export const requestTestDrop = (owner: string) => get<{ signature: string; mint: string }>(`/api/drop?owner=${owner}`)
 
 export const fetchSellTx = (owner: string, c: InboxCard) =>
