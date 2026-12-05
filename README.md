@@ -51,7 +51,7 @@ NFTs are never touched. Anything with 0 decimals is skipped, and that also keeps
 
 ## Try it in one minute
 
-1. Install the APK from the release page.
+1. Install the APK from the [release page](https://github.com/cyberhooman/airdrop-inbox/releases/tag/v1.0.0).
 2. Tap "Try a sample wallet". No wallet needed. You see a real public wallet judged live.
 3. To test the full flow with no money, switch the cluster to Devnet and connect with the Fake Wallet.
 4. Turn on the buzz, then tap "Devnet: send me a test airdrop". My backend sends your test wallet a token named like a real phishing airdrop, plus a little devnet SOL for fees.
@@ -115,5 +115,5 @@ The study scripts are in `server/study/`. The raw per-wallet results are not in 
 
 ## Links
 
-- APK: TODO release link
+- APK: https://github.com/cyberhooman/airdrop-inbox/releases/download/v1.0.0/airdrop-inbox-v1.0.0.apk
 - Demo video: TODO
